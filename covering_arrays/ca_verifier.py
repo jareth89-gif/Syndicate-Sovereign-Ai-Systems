@@ -1,5 +1,5 @@
 # Copyright (c) 2026 Anthony — The Syndicate. All Rights Reserved.
-"""Covering array verifier: checks CA(N; t, k, v) for 100% t-way tuple coverage (t=2..4).
+"""Covering array verifier: checks CA(N; t, k, v) for 100% t-way tuple coverage (t=2..6).
 
 Matrix file: one row per line, symbols as ints 0..v-1 separated by spaces/commas/tabs
 (or a single run of digits per row when v<=10). Lines starting with '#' are ignored.
@@ -30,8 +30,8 @@ def load_matrix(path):
 
 def verify_ca(rows, t, v=None):
     """Returns dict: ok, N, k, v, t, total_tuples, covered, missing, coverage, first_missing."""
-    if not 2 <= t <= 4:
-        raise ValueError("t must be in 2..4")
+    if not 2 <= t <= 6:
+        raise ValueError("t must be in 2..6")
     N = len(rows)
     if N == 0:
         raise ValueError("empty matrix")

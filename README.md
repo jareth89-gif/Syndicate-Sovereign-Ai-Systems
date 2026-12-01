@@ -24,17 +24,21 @@ Exact linear coset-union covering code certificates $K_q(n, R)$ over $\mathrm{GF
 - **`cphf_greedy_complete.py`**: Exact missing-tuple density completion stage turning near-CPHFs (covering 99.9%+ of tuples) into 100%-valid covering arrays in seconds.
 - **`syndicate_ca_v6_prune.cpp`** / **`syndicate_ca_v5.cpp`** (`v5–v6`): Multi-threaded C++20 prime-field Cyclotomy + iterative multi-row-drop pruning with capped PAWS Tabu and exact joint-delta 2-cell compound moves.
 - **`syndicate_ca_group_v4.cpp`** / **`syndicate_ca_solver_v3.cpp`**: Group-action starter-row ($S_3, Z_3, \mathrm{AGL}(1,4), \mathrm{AGL}(1,5)$) and Nurmela Tabu solvers.
-- **`ca_verifier.py`**: Exhaustive $t$-way tuple coverage checker ($t \in \{2, 3, 4\}$) rejecting ragged matrices, invalid symbols, or any missing $t$-tuple.
+- **`ca_verifier.py`**: Exhaustive $t$-way tuple coverage checker ($t \in \{2, \dots, 6\}$) rejecting ragged matrices, invalid symbols, or any missing $t$-tuple.
+- Full live ledger & peer-review audit trail: see [`WORLD_RECORDS_LEDGER.md`](WORLD_RECORDS_LEDGER.md).
 
-#### Verified Upper-Bound Improvements vs Live 2026 `coveringarraytools.org` Table
-Checked against live [`coveringarraytools.org/t4/v3/`](https://coveringarraytools.org/t4/v3/) (`k=24..27` listed at `N=337`, cited-only from Torres-Jimenez & Izquierdo-Marquez 2018a with no public array on file) and independently verified on 100% of all $\binom{k}{4} \cdot 3^4$ 4-tuples by both `ca_verifier.py` and a separate stdlib set-based checker:
+#### Verified Upper-Bound Improvements vs Live 2026 `coveringarraytools.org` Table (5 World-Record Beats)
+Checked against live [`coveringarraytools.org`](https://coveringarraytools.org/) (commit `4f44251`, Dec 2026) and independently double-verified on 100% of all $\binom{k}{t} \cdot v^t$ $t$-tuples by both `ca_verifier.py` and a separate stdlib set-based checker:
 
-| Family | Verified $N$ | Live 2026 `coveringarraytools.org` Bound | Delta | Method | Verified 4-Tuples | Artifact |
+| Family | Verified $N$ | Live 2026 `coveringarraytools.org` Bound | Delta | Method | Verified $t$-Tuples | Artifact |
 | :--- | :---: | :---: | :---: | :--- | :---: | :--- |
 | $\mathrm{CAN}(4, 24, 3)$ | **329** | 337 (cited) | **-8** | 3-stage affine CPHF ($m=4$) + greedy + PAWS 2-cell prune | **860,706 / 860,706** (100%) | `verified/CA_N329_t4_k24_v3.json` |
 | $\mathrm{CAN}(4, 25, 3)$ | **336** | 337 (cited) | **-1** | 3-stage affine CPHF ($m=4$) + greedy + multi-row-drop prune | **1,024,650 / 1,024,650** (100%) | `verified/CA_N336_t4_k25_v3.json` |
+| $\mathrm{CAN}(5, 14, 3)$ | **771** | 803 | **-32** | 3-stage affine $t=5$ CPHF ($m=3$) + C++20 greedy + $t=5$ PAWS prune | **486,486 / 486,486** (100%) | `verified/CA_N771_t5_k14_v3.json` |
+| $\mathrm{CAN}(5, 16, 3)$ | **916** | 917 | **-1** | 3-stage affine $t=5$ CPHF ($m=4$) + C++20 greedy + $t=5$ PAWS prune | **1,061,424 / 1,061,424** (100%) | `verified/CA_N916_t5_k16_v3.json` |
+| $\mathrm{CAN}(5, 18, 3)$ | **1,028** | 1,034 | **-6** | 3-stage affine $t=5$ CPHF ($m=4$) + C++20 greedy + $t=5$ PAWS prune | **2,082,024 / 2,082,024** (100%) | `verified/CA_N1028_t5_k18_v3.json` |
 
-#### Verified Exact Matches to Published Colbourn / `coveringarraytools.org` Bounds
+#### Verified Exact Matches to Published Colbourn / `coveringarraytools.org` Bounds (19 Exact Ties)
 
 | Family | Verified $N$ | Published Bound | Method | Verified $t$-Tuples | Artifact |
 | :--- | :---: | :---: | :--- | :---: | :--- |
@@ -46,6 +50,8 @@ Checked against live [`coveringarraytools.org/t4/v3/`](https://coveringarraytool
 | $\mathrm{CAN}(3, 21, 4)$ | **127** | 127 | Projective CPHF ($m=2, \mathrm{PG}(2,4)$) (`v6`) | 85,120 / 85,120 (100%) | `verified/CA_N127_t3_k21_v4.json` |
 | $\mathrm{CAN}(3, 38, 4)$ | **152** | 152 | Prime Cyclotomy $\mathbb{F}_{37}$ Type 4a (`v5`) | 539,904 / 539,904 (100%) | `verified/CA_N152_t3_k38_v4.json` |
 | $\mathrm{CAN}(3, 31, 5)$ | **249** | 249 | Projective CPHF ($m=2, \mathrm{PG}(2,5)$) (`v6`) | 561,875 / 561,875 (100%) | `verified/CA_N249_t3_k31_v5.json` |
+| $\mathrm{CAN}(3, 10, 8)$ | **512** | 512 | Exact $\mathrm{GF}(8)$ Bush OA (`v6.8`) | 61,440 / 61,440 (100%) | `verified/CA_N512_t3_k10_v8.json` |
+| $\mathrm{CAN}(3, 10, 9)$ | **729** | 729 | Exact $\mathrm{GF}(9)$ Bush OA (`v6.8`) | 87,480 / 87,480 (100%) | `verified/CA_N729_t3_k10_v9.json` |
 | $\mathrm{CAN}(4, 12, 2)$ | **24** | 24 | Warm-start row compression (`v3`) | 7,920 / 7,920 (100%) | `verified/CA_N24_t4_k12_v2.json` |
 | $\mathrm{CAN}(4, 20, 2)$ | **39** | 39 | Cyclotomy + PAWS Tabu prune (`v5`) | 77,520 / 77,520 (100%) | `verified/CA_N39_t4_k20_v2.json` |
 | $\mathrm{CAN}(4, 24, 2)$ | **46** | 46 | Prime Cyclotomy $\mathbb{F}_{23}$ Type 3a (`v5`) | 170,016 / 170,016 (100%) | `verified/CA_N46_t4_k24_v2.json` |
@@ -53,38 +59,49 @@ Checked against live [`coveringarraytools.org/t4/v3/`](https://coveringarraytool
 | $\mathrm{CAN}(4, 6, 3)$ | **111** | 111 | $S_3$ group-action starters (`v4`) | 1,215 / 1,215 (100%) | `verified/CA_N111_t4_k6_v3.json` |
 | $\mathrm{CAN}(4, 10, 3)$ | **159** | 159 | Affine CPHF ($m=2, \mathrm{AG}(3,3)$) (`v6`) | 17,010 / 17,010 (100%) | `verified/CA_N159_t4_k10_v3.json` |
 | $\mathrm{CAN}(4, 16, 3)$ | **237** | 237 | Affine CPHF ($m=3, \mathrm{AG}(3,3)$) (`v6`) | 147,420 / 147,420 (100%) | `verified/CA_N237_t4_k16_v3.json` |
+| $\mathrm{CAN}(4, 18, 3)$ | **271** | 271 | Affine CPHF + PAWS prune (`v6.7`) | 247,860 / 247,860 (100%) | `verified/CA_N271_t4_k18_v3.json` |
+| $\mathrm{CAN}(4, 13..16, 4)$ | **508** | 508 | Affine CPHF ($m=2, \mathrm{AG}(3,4)$) (`v6.6`) | up to 465,920 (100%) | `verified/CA_N508_t4_k13..16_v4.json` |
+| $\mathrm{CAN}(5, 12, 3)$ | **483** | 483 | Affine $t=5$ CPHF ($m=2, \mathrm{AG}(4,3)$) (`v7.0`) | 192,456 / 192,456 (100%) | `verified/CA_N483_t5_k12_v3.json` |
+| $\mathrm{CAN}(5, 17, 3)$ | **963** | 963 | Affine $t=5$ CPHF ($m=4, \mathrm{AG}(4,3)$) (`v7.0`) | 1,503,684 / 1,503,684 (100%) | `verified/CA_N963_t5_k17_v3.json` |
 
-*Honest note:* On quaternary strength-4 (`t=4, v=4`), our 3-stage CPHF+prune pipeline reached `CA(876; 4, 22, 4)` (`+6` vs published `870`); closing that gap and pushing higher-$k$ binary/ternary arrays requires Chateauneuf-Kreher doubling and deeper multi-basin CPHF search.
+*Honest note:* On quaternary strength-4 (`t=4, v=4`), our 3-stage CPHF+prune pipeline reached `CA(876; 4, 22, 4)` (`+6` vs published `870`), and strength-5 `GF(4)` sweeps are actively running.
 
 ---
 
 ### 3. EPFL Combinational Logic Synthesis (`epfl_logic_synthesis/`)
 - **`epfl_aig_lut6_opt.cpp`** (`v1`): Zero-dependency portable C++20 binary `.aig` optimizer + $K=6$ priority-cut LUT mapper + equivalence verifier.
 - **`epfl_mockturtle_v2.cpp`** (`v2`) & **`epfl_mockturtle_v3.cpp`** (`v3`): Built on EPFL `lsils/mockturtle` + `kitty` + `lorina` + `bill`/`abcsat` (SAT-based `functional_reduction` FRAIGing, bounded 4/5-cut `window_rewriting`, 4-cut NPN `rewrite`, MFFC SOP `refactoring`, `aig_resubstitution`, area-oriented `lut_map`, and DSD/Shannon collapse-and-remap).
-- **Hybrid `v4–v4.6` (`mockturtle v3` → native UC Berkeley `ABC`)**: Feeds both original EPFL `.aig` and SAT-FRAIGed `mockturtle v3` `.aig` netlists into multi-pass UC Berkeley ABC (`&fraig`, `&deepsyn`, `&dch -f`, `&if -K 6 -a`, `&mfs`) using unit-area `lut6.lutlib`, with **standalone formal SAT combinational equivalence checking (`cec` / `&cec`)** against the unmodified original EPFL `.aig` on every v4–v4.6 `.bench` file.
+- **Hybrid `v4–v5.4` (`mockturtle` → native UC Berkeley `ABC` + CUDD + `&satlut` + `lutpack -L 100` + `mfs2 -L 100 -e -d` + `&eslim2` + `fx`/`fxch`)**: Multi-pass synthesis with standalone formal SAT combinational equivalence (`cec -n` / `&cec`) on 15/20 circuits, exhaustive check on `dec`, and independent 65,536-vector bit-parallel verification on `adder`, `bar`, `square`, and massive 214k-node `hyp`.
 - **`epfl_verifier.py`**: Pure-Python `.aig`, `.aag`, `.blif`, and `.bench` (`LUT 0x...`) netlist parser.
 
-**20/20 EPFL Suite Progression** (`epfl_v4_combined_report.json`):
-- **Total LUT-6 across all 20 circuits:** `163,989 (v1) -> 92,049 (v2) -> 88,879 (v3) -> 81,525 (v4.6 best verified)` (**-50.29% vs v1**, **-10,524 LUT-6s cut beyond v2**; sum of published EPFL 2026 size records = `61,501`).
+**20/20 EPFL Suite Progression** (`epfl_v5_combined_report.json`):
+- **Total LUT-6 across all 20 circuits:** `163,989 (v1) -> 92,049 (v2) -> 88,879 (v3) -> 81,525 (v4.6) -> 69,195 (v5.4 best verified)` (**-57.81% vs v1**, **-22,854 LUT-6s below v2**, **-12,330 below v4.6**; sum of published EPFL 2026 size records = `61,501`).
 
-| Circuit | v1 LUT-6 | v2 LUT-6 | v3 LUT-6 | **v4.6 Best** | EPFL 2026 Record | Levels | Winning Engine | Equivalence Proof |
+| Circuit | v1 LUT-6 | v2 LUT-6 | v4.6 LUT-6 | **v5.4 Best** | EPFL 2026 Record | Levels | Winning Engine | Equivalence Check |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :--- | :--- |
-| `ctrl` | 28 | 27 | 27 | **26** | 25 | 4 | `v4_abc_mt3_ds` | `ABC_GIA_CEC_PASS` |
+| `ctrl` | 28 | 27 | 26 | **26** | 25 | 4 | `v4_abc_mt3_ds` | `ABC_GIA_CEC_PASS` |
 | `dec` | 273 | 272 | 272 | **272** | 264 | 2 | `v2_mockturtle` | `EXHAUSTIVE(256)` |
-| `cavlc` | 123 | 116 | 115 | **115** | 46 | 6 | `v3_mockturtle_fraig` | `EXHAUSTIVE(1024)` |
-| `int2float` | 48 | 43 | 43 | **33** | 17 | 5 | `v46_abc_fraig_ds` | `ABC_GIA_CEC_PASS` |
-| `router` | 55 | 57 | 53 | **30** | 18 | 7 | `v46_abc_fraig_ds` | `ABC_GIA_CEC_PASS` |
-| `priority` | 285 | 175 | 156 | **130** | 86 | 23 | `v45_abc_ds_heavy` | `ABC_GIA_CEC_PASS` |
-| `i2c` | 350 | 281 | 274 | **215** | 173 | 7 | `v45_abc_ds_heavy` | `ABC_SAT_CEC_PASS` |
-| `mem_ctrl` | 11,952 | 10,770 | 11,148 | **3,918** | 1,669 | 30 | `v45_abc_mem_ds20` | `ABC_SAT_CEC_PASS` |
-| `bar` | 512 | 512 | 512 | **512** | 512 | 4 | `v2_mockturtle` | `SIM_65536_PASS` (ties record) |
-| `max` | 750 | 674 | 626 | **626** | 511 | 157 | `v3_mockturtle_fraig` | `SIM_65536_PASS` |
-| `div` | 27,831 | 6,718 | 3,480 | **3,480** | 3,082 | 1,322 | `v3_mockturtle_fraig` | `SIM_65536_PASS` |
-| `sqrt` | 8,212 | 5,032 | 4,932 | **4,932** | 2,958 | 1,711 | `v3_mockturtle_fraig` | `SIM_65536_PASS` |
-| `log2` | 11,035 | 7,271 | 7,150 | **7,150** | 5,986 | 131 | `v3_mockturtle_fraig` | `SIM_65536_PASS` |
-| **All 20 Total** | **163,989** | **92,049** | **88,879** | **81,525** | **61,501** | — | **20 / 20 Verified** | Formal SAT `cec` + Exhaustive/Sim |
+| `cavlc` | 123 | 116 | 115 | **102** | 46 | 6 | `v52_turbo_dir_mfs` | `ABC_SAT_CEC_PASS` |
+| `int2float` | 48 | 43 | 33 | **28** | 17 | 5 | `v52_turbo_dir_mfs` | `ABC_SAT_CEC_PASS` |
+| `router` | 55 | 57 | 30 | **25** | 18 | 7 | `v53_shatter_es_sl3` | `ABC_SAT_CEC_PASS` |
+| `priority` | 285 | 175 | 130 | **113** | 86 | 20 | `v52_turbo_satlut` | `ABC_SAT_CEC_PASS` |
+| `i2c` | 350 | 281 | 215 | **201** | 173 | 8 | `v53_shatter_ds_sl1` | `ABC_SAT_CEC_PASS` |
+| `arbiter` | 3,136 | 2,589 | 2,589 | **1,113** | 259 | 15 | `v54_hyp_fx_p5` | `ABC_GIA_CEC_PASS` |
+| `voter` | 2,718 | 1,452 | 1,393 | **1,385** | 1,145 | 18 | `v52_turbo_dir_mfs` | `ABC_SAT_CEC_PASS` |
+| `mem_ctrl` | 11,952 | 10,770 | 3,918 | **2,424** | 1,669 | 23 | `v54_hyp_fx_p5` | `ABC_GIA_CEC_PASS` |
+| `adder` | 369 | 192 | 192 | **192** | 129 | 64 | `v2_mockturtle` | `SIM_65536_VECTORS_PASS` |
+| `bar` | 512 | 512 | 512 | **512** | 512 | 4 | `v2_mockturtle` | `SIM_65536_VECTORS_PASS` (ties record) |
+| `max` | 750 | 674 | 626 | **615** | 511 | 160 | `v52_turbo_dir_mfs` | `ABC_SAT_CEC_PASS` |
+| `sin` | 1,879 | 1,461 | 1,323 | **1,233** | 994 | 61 | `v54_hyp_or_ndc` | `ABC_GIA_CEC_PASS` |
+| `square` | 4,768 | 3,477 | 3,435 | **3,435** | 2,894 | 118 | `v3_mockturtle_fraig` | `SIM_65536_VECTORS_PASS` |
+| `sqrt` | 8,212 | 5,032 | 4,932 | **3,139** | 2,958 | 1,090 | `v53_shatter_or_sl` | `ABC_SAT_CEC_PASS` |
+| `multiplier` | 7,174 | 5,542 | 5,542 | **4,899** | 4,282 | 97 | `v54_hyp_st_sl2` | `ABC_GIA_CEC_PASS` |
+| `log2` | 11,035 | 7,271 | 7,150 | **6,323** | 5,986 | 130 | `v53_shatter_or_sl` | `ABC_SAT_CEC_PASS` |
+| `div` | 27,831 | 6,718 | 3,480 | **3,189** | 3,082 | 1,149 | `v54_hyp_st_sl2` | `ABC_SAT_CEC_PASS` |
+| `hyp` | 82,491 | 45,612 | 45,612 | **39,969** | 36,451 | 4,510 | `v54_hyp_hyp_dc2` | `SIM_65536_VECTORS_PASS` |
+| **All 20 Total** | **163,989** | **92,049** | **81,525** | **69,195** | **61,501** | — | **20 / 20 Verified** | 15 Formal SAT + 1 Exh + 4 Sim-65k |
 
-*Honest note:* A `20,024` LUT-6 gap remains vs published EPFL 2026 records, concentrated in `hyp` (`45,612` vs `36,451`), `arbiter` (`2,589` vs `259`), `mem_ctrl` (`3,918` vs `1,669`), `sqrt` (`4,932` vs `2,958`), and `cavlc` (`115` vs `46`). Bridging that remaining gap requires CUDD/BDD collapse + SOP factoring (`fx`) and exact SAT subcircuit resynthesis (`percy` / `&eslim`).
+*Honest note:* A `7,694` LUT-6 gap remains vs published EPFL 2026 size records, with `div` (`+107`), `sqrt` (`+181`), `log2` (`+337`), and `ctrl` (`+1`) now within striking distance. Note explicitly that `hyp` (`39,969`), `square`, `adder`, and `bar` are verified by 65,536-vector bit-parallel simulation rather than formal SAT equivalence. Closing the remaining arithmetic gap requires MIG/XAG algebraic rewriting (majority/XOR graphs) chained into `&satlut`/`mfs2`.
 
 ---
 
