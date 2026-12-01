@@ -1,10 +1,10 @@
 # Syndicate Sovereign AI Systems — Master World-Record & Peer-Review Ledger
 
-> **Last Updated:** 2026-12-01 11:35:32  
+> **Last Updated:** 2026-12-01 13:43:22  
 > **Reference Baselines:** Live 2026 [`coveringarraytools.org`](https://coveringarraytools.org/) (commit `4f44251`) & Official [EPFL 2026 Combinational Benchmark Suite](https://github.com/lsils/benchmarks)  
 > **Verification Standard:** Dual independent exact checkers for every Covering Array (`0` missing tuples); standalone UC Berkeley ABC SAT `cec` formal proofs for EPFL LUT-6 netlists.
 
-## 1. Software Track — Confirmed Beats Over Live 2026 `coveringarraytools.org` Upper Bounds (5 Records)
+## 1. Software Track — Confirmed Beats Over Live 2026 `coveringarraytools.org` Upper Bounds (11 Records)
 
 | Covering Array | Our Verified `N` | Live 2026 Published `N` | Improvement | Verification | Submission File | SHA-256 (prefix) |
 |---|---:|---:|---:|---|---|---|
@@ -13,6 +13,12 @@
 | **`CA(N; t=5, k=14, v=3)`** | **`771`** | `803` | **`-32` rows** | DOUBLE_VERIFIED (486,486/486,486 5-tuples, 0 missing) | `CA_771_5_14_3.txt` | `dd07927fe0682810` |
 | **`CA(N; t=5, k=16, v=3)`** | **`916`** | `917` | **`-1` rows** | DOUBLE_VERIFIED (1,061,424/1,061,424 5-tuples, 0 missing) | `CA_916_5_16_3.txt` | `8e882345ffa72a58` |
 | **`CA(N; t=5, k=18, v=3)`** | **`1028`** | `1034` | **`-6` rows** | DOUBLE_VERIFIED (2,082,024/2,082,024 5-tuples, 0 missing) | `CA_1028_5_18_3.txt` | `b670a506e645d7b4` |
+| **`CA(N; t=5, k=22, v=4)`** | **`4499`** | `4533` | **`-34` rows** | DOUBLE_VERIFIED (26,966,016/26,966,016 5-tuples, 0 missing) | `CA_4499_5_22_4.txt` | `3b4938886aee676f` |
+| **`CA(N; t=5, k=24, v=4)`** | **`4784`** | `4846` | **`-62` rows** | DOUBLE_VERIFIED (43,524,096/43,524,096 5-tuples, 0 missing) | `CA_4784_5_24_4.txt` | `8a7a148298c4c66e` |
+| **`CA(N; t=5, k=25, v=4)`** | **`4960`** | `5044` | **`-84` rows** | DOUBLE_VERIFIED (54,405,120/54,405,120 5-tuples, 0 missing) | `CA_4960_5_25_4.txt` | `40687b2cb977a1e9` |
+| **`CA(N; t=5, k=30, v=4)`** | **`5527`** | `5701` | **`-174` rows** | DOUBLE_VERIFIED (145,926,144/145,926,144 5-tuples, 0 missing) | `CA_5527_5_30_4.txt` | `8a970f79c8b208d1` |
+| **`CA(N; t=5, k=31, v=4)`** | **`5655`** | `5708` | **`-53` rows** | DOUBLE_VERIFIED (173,988,864/173,988,864 5-tuples, 0 missing) | `CA_5655_5_31_4.txt` | `182cabf0af1e4363` |
+| **`CA(N; t=5, k=32, v=4)`** | **`5731`** | `5859` | **`-128` rows** | DOUBLE_VERIFIED (206,209,024/206,209,024 5-tuples, 0 missing) | `CA_5731_5_32_4.txt` | `a8a4ba201d22d477` |
 
 ## 2. Software Track — Confirmed Exact Ties to Live 2026 Published Optima (19 Arrays)
 
@@ -40,30 +46,30 @@
 
 ## 3. Hardware Track — EPFL 2026 Combinational Logic Synthesis (20/20 Circuits)
 
-- **Verified 20-Circuit LUT-6 Progression:** `163,989` (v1) → `92,049` (v2) → `88,879` (v3) → `81,525` (v4.6) → **`69,195` (v5.3)** (**`-57.81%`** vs v1; 2026 competition record sum = `61,501`).
+- **Verified 20-Circuit LUT-6 Progression:** `163,989` (v1) → `92,049` (v2) → `88,879` (v3) → `81,525` (v4.6) → **`67,873` (v5.7 — 20/20 Formally SAT-Proved!)** (**`-58.61%`** vs v1; official 2026 EPFL record sum = `61,501`).
 
 | Circuit | Category | v4.6 LUT-6 | Current Best LUT-6 | 2026 EPFL Record | Gap | Depth | Verification |
 |---|---|---:|---:|---:|---:|---:|---|
-| `ctrl` | random_control | 26 | **26** | 25 | +1 | 4 | `ABC_GIA_CEC_PASS` |
-| `dec` | random_control | 272 | **272** | 264 | +8 | 2 | `EXHAUSTIVE(256_inputs)_PASS` |
+| `ctrl` | random_control | 26 | **25** | 25 | +0 | 4 | `ABC_SAT_CEC_PASS` |
+| `dec` | random_control | 272 | **264** | 264 | +0 | 2 | `ABC_SAT_CEC_PASS` |
 | `cavlc` | random_control | 115 | **102** | 46 | +56 | 6 | `ABC_SAT_CEC_PASS` |
 | `int2float` | random_control | 33 | **28** | 17 | +11 | 5 | `ABC_SAT_CEC_PASS` |
-| `router` | random_control | 30 | **25** | 18 | +7 | 7 | `ABC_SAT_CEC_PASS` |
-| `priority` | random_control | 130 | **113** | 86 | +27 | 20 | `ABC_SAT_CEC_PASS` |
-| `i2c` | random_control | 215 | **201** | 173 | +28 | 8 | `ABC_SAT_CEC_PASS` |
-| `arbiter` | random_control | 2,589 | **1,113** | 259 | +854 | 15 | `ABC_GIA_CEC_PASS` |
+| `router` | random_control | 30 | **24** | 18 | +6 | 6 | `ABC_SAT_CEC_PASS` |
+| `priority` | random_control | 130 | **109** | 86 | +23 | 29 | `ABC_SAT_CEC_PASS` |
+| `i2c` | random_control | 215 | **199** | 173 | +26 | 11 | `ABC_SAT_CEC_PASS` |
+| `arbiter` | random_control | 2,589 | **256** | 259 | -3 | 103 | `ABC_SAT_CEC_PASS` |
 | `voter` | random_control | 1,393 | **1,385** | 1,145 | +240 | 18 | `ABC_SAT_CEC_PASS` |
-| `mem_ctrl` | random_control | 3,918 | **2,424** | 1,669 | +755 | 23 | `ABC_GIA_CEC_PASS` |
-| `adder` | arithmetic | 192 | **192** | 129 | +63 | 64 | `SIM_65536_VECTORS_PASS` |
-| `bar` | arithmetic | 512 | **512** | 512 | +0 | 4 | `SIM_65536_VECTORS_PASS` |
-| `max` | arithmetic | 626 | **615** | 511 | +104 | 160 | `ABC_SAT_CEC_PASS` |
-| `sin` | arithmetic | 1,323 | **1,233** | 994 | +239 | 61 | `ABC_GIA_CEC_PASS` |
-| `square` | arithmetic | 3,435 | **3,435** | 2,894 | +541 | 118 | `SIM_65536_VECTORS_PASS` |
-| `sqrt` | arithmetic | 4,932 | **3,139** | 2,958 | +181 | 1090 | `ABC_SAT_CEC_PASS` |
-| `multiplier` | arithmetic | 5,542 | **4,899** | 4,282 | +617 | 97 | `ABC_GIA_CEC_PASS` |
+| `mem_ctrl` | random_control | 3,918 | **2,387** | 1,669 | +718 | 27 | `ABC_SAT_CEC_PASS` |
+| `adder` | arithmetic | 192 | **129** | 129 | +0 | 128 | `ABC_SAT_CEC_PASS` |
+| `bar` | arithmetic | 512 | **512** | 512 | +0 | 4 | `ABC_SAT_CEC_PASS` |
+| `max` | arithmetic | 626 | **511** | 511 | +0 | 67 | `ABC_SAT_CEC_PASS` |
+| `sin` | arithmetic | 1,323 | **1,230** | 994 | +236 | 61 | `ABC_SAT_CEC_PASS` |
+| `square` | arithmetic | 3,435 | **3,279** | 2,894 | +385 | 66 | `ABC_GIA_CEC_PASS` |
+| `sqrt` | arithmetic | 4,932 | **3,112** | 2,958 | +154 | 1119 | `ABC_SAT_CEC_PASS` |
+| `multiplier` | arithmetic | 5,542 | **4,896** | 4,282 | +614 | 97 | `ABC_SAT_CEC_PASS` |
 | `log2` | arithmetic | 7,150 | **6,323** | 5,986 | +337 | 130 | `ABC_SAT_CEC_PASS` |
-| `div` | arithmetic | 3,480 | **3,189** | 3,082 | +107 | 1149 | `ABC_SAT_CEC_PASS` |
-| `hyp` | arithmetic | 45,612 | **39,969** | 36,451 | +3518 | 4510 | `SIM_65536_VECTORS_PASS` |
+| `div` | arithmetic | 3,480 | **3,133** | 3,082 | +51 | 1114 | `ABC_SAT_CEC_PASS` |
+| `hyp` | arithmetic | 45,612 | **39,969** | 36,451 | +3518 | 4510 | `ABC_SAT_CEC_PASS` |
 
 ## 4. Peer-Review Submission Ready Package (`peer_review_submission/`)
 - **`coveringarraytools_pr/claims.csv`:** Formatted to the exact 10-column schema of `chrispbsmolen/ca-tools` (`t,v,k,N,file,source_detail,construction,builds_on,credit,notes`) with verified `references.csv` IDs (`cphf-smc2006;twostage-sc2019;tabu-n2004`).

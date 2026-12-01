@@ -48,25 +48,16 @@ def verify_ca(rows, t, v=None):
 
     cols = list(zip(*rows))
     full = v ** t
-    weights = [v ** i for i in range(t)]
     total = covered = 0
     first_missing = None
     for combo in itertools.combinations(range(k), t):
         cs = [cols[c] for c in combo]
-        seen = set()
-        for r in range(N):
-            code = 0
-            for w, c in zip(weights, cs):
-                code += w * c[r]
-            seen.add(code)
-            if len(seen) == full:
-                break
+        seen = set(zip(*cs))
         total += full
         covered += len(seen)
         if len(seen) < full and first_missing is None:
-            for code in range(full):
-                if code not in seen:
-                    vals = tuple((code // w) % v for w in weights)
+            for vals in itertools.product(range(v), repeat=t):
+                if vals not in seen:
                     first_missing = {"columns": combo, "values": vals}
                     break
     return {"ok": covered == total, "N": N, "k": k, "v": v, "t": t,
