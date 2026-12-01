@@ -27,7 +27,7 @@ Exact linear coset-union covering code certificates $K_q(n, R)$ over $\mathrm{GF
 - **`ca_verifier.py`**: Exhaustive $t$-way tuple coverage checker ($t \in \{2, \dots, 6\}$) rejecting ragged matrices, invalid symbols, or any missing $t$-tuple.
 - Full live ledger & peer-review audit trail: see [`WORLD_RECORDS_LEDGER.md`](WORLD_RECORDS_LEDGER.md).
 
-#### Verified Upper-Bound Improvements vs Live 2026 `coveringarraytools.org` Table (18 World-Record Beats)
+#### Verified Upper-Bound Improvements vs Live 2026 `coveringarraytools.org` Table (25 World-Record Beats)
 Checked against live [`coveringarraytools.org`](https://coveringarraytools.org/) (commit `4f44251`, Dec 2026) and independently double-verified on 100% of all $\binom{k}{t} \cdot v^t$ $t$-tuples by both a Python/NumPy exact table checker (`ca_verifier.py`) and an independent compiled C++20 64-bit bitmask verifier (`syndicate_ca_verify.cpp`):
 
 | Family | Verified $N$ | Live 2026 `coveringarraytools.org` Bound | Delta | Method | Verified $t$-Tuples | Artifact |
@@ -38,6 +38,7 @@ Checked against live [`coveringarraytools.org`](https://coveringarraytools.org/)
 | $\mathrm{CAN}(5, 16, 3)$ | **916** | 917 | **-1** | 3-stage affine $t=5$ CPHF ($m=4$) + C++20 greedy + $t=5$ PAWS prune | **1,061,424 / 1,061,424** (100%) | `verified/CA_N916_t5_k16_v3.json` |
 | $\mathrm{CAN}(5, 18, 3)$ | **1,028** | 1,034 | **-6** | 3-stage affine $t=5$ CPHF ($m=4$) + C++20 greedy + $t=5$ PAWS prune | **2,082,024 / 2,082,024** (100%) | `verified/CA_N1028_t5_k18_v3.json` |
 | $\mathrm{CAN}(5, 27, 3)$ | **1,411** | 1,413 | **-2** | 3-stage affine $t=5$ CPHF ($m=5$) + C++20 greedy + $t=5$ PAWS prune | **19,617,390 / 19,617,390** (100%) | `verified/CA_N1411_t5_k27_v3.json` |
+| $\mathrm{CAN}(5, 35, 3)$ | **1,660** | 1,661 | **-1** | 3-stage affine $t=5$ CPHF ($m=6$) + C++20 greedy | **78,885,576 / 78,885,576** (100%) | `verified/CA_N1660_t5_k35_v3.json` |
 | $\mathrm{CAN}(5, 22, 4)$ | **4,499** | 4,533 | **-34** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=4$) + C++20 greedy | **26,966,016 / 26,966,016** (100%) | `verified/CA_N4499_t5_k22_v4.json` |
 | $\mathrm{CAN}(5, 24, 4)$ | **4,784** | 4,846 | **-62** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=4$) + C++20 greedy | **43,524,096 / 43,524,096** (100%) | `verified/CA_N4784_t5_k24_v4.json` |
 | $\mathrm{CAN}(5, 25, 4)$ | **4,960** | 5,044 | **-84** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=4$) + C++20 greedy | **54,405,120 / 54,405,120** (100%) | `verified/CA_N4960_t5_k25_v4.json` |
@@ -50,6 +51,12 @@ Checked against live [`coveringarraytools.org`](https://coveringarraytools.org/)
 | $\mathrm{CAN}(5, 40, 4)$ | **6,575** | 6,865 (cited) | **-290** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **673,800,192 / 673,800,192** (100%) | `verified/CA_N6575_t5_k40_v4.json` |
 | $\mathrm{CAN}(5, 41, 4)$ | **6,642** | 6,892 (cited) | **-250** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **767,383,552 / 767,383,552** (100%) | `verified/CA_N6642_t5_k41_v4.json` |
 | $\mathrm{CAN}(5, 42, 4)$ | **6,679** | 7,030 (cited) | **-351** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **871,084,032 / 871,084,032** (100%) | `verified/CA_N6679_t5_k42_v4.json` |
+| $\mathrm{CAN}(5, 43, 4)$ | **6,805** | 7,162 (verified) | **-357** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **985,700,352 / 985,700,352** (100%) | `verified/CA_N6805_t5_k43_v4.json` |
+| $\mathrm{CAN}(5, 44, 4)$ | **6,842** | 7,162 (verified) | **-320** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **1,112,072,192 / 1,112,072,192** (100%) | `verified/CA_N6842_t5_k44_v4.json` |
+| $\mathrm{CAN}(5, 45, 4)$ | **6,921** | 7,162 (verified) | **-241** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **1,251,081,216 / 1,251,081,216** (100%) | `verified/CA_N6921_t5_k45_v4.json` |
+| $\mathrm{CAN}(5, 46, 4)$ | **6,975** | 7,162 (verified) | **-187** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **1,403,652,096 / 1,403,652,096** (100%) | `verified/CA_N6975_t5_k46_v4.json` |
+| $\mathrm{CAN}(5, 47, 4)$ | **7,032** | 7,162 (verified) | **-130** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **1,570,753,536 / 1,570,753,536** (100%) | `verified/CA_N7032_t5_k47_v4.json` |
+| $\mathrm{CAN}(5, 48, 4)$ | **7,097** | 7,162 (verified) | **-65** | 3-stage affine $\mathrm{GF}(4)$ $t=5$ CPHF ($m=6$) + C++20 greedy | **1,753,399,296 / 1,753,399,296** (100%) | `verified/CA_N7097_t5_k48_v4.json` |
 
 #### Verified Exact Matches to Published Colbourn / `coveringarraytools.org` Bounds (19 Exact Ties)
 

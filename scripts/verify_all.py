@@ -7,13 +7,30 @@ Verifies:
   3. EPFL Combinational Logic Synthesis netlist parser & verified LUT-6 .bench outputs.
 Exit code 0 ONLY if every check passes.
 """
+import concurrent.futures
 import json
+import os
 import pathlib
 import subprocess
 import sys
 import time
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
+
+
+def _verify_one_ca(cf_str):
+    sys.path.insert(0, str(ROOT / "covering_arrays"))
+    import ca_verifier  # noqa: E402
+    cf = pathlib.Path(cf_str)
+    data = json.loads(cf.read_text(encoding="utf-8"))
+    t_val, v_val = int(data["t"]), int(data["v"])
+    mat = data.get("rows") or data.get("matrix") or data["array"]
+    if mat and isinstance(mat[0], str):
+        mat = [[int(ch) for ch in row.strip()] for row in mat]
+    res = ca_verifier.verify_ca(mat, t_val, v_val)
+    ca_ok = bool(res.get("ok") or res.get("valid"))
+    tot = res.get("total_tuples") or res.get("total")
+    return cf.name, ca_ok, len(mat), t_val, len(mat[0]), v_val, res.get("covered"), tot
 
 
 def run_step(label, cmd):
@@ -54,20 +71,14 @@ def main():
     if ver_dir.exists():
         ca_files.extend(sorted(ver_dir.glob("*.json")))
 
-    for cf in ca_files:
-        data = json.loads(cf.read_text(encoding="utf-8"))
-        t_val, v_val = int(data["t"]), int(data["v"])
-        mat = data.get("rows") or data.get("matrix") or data["array"]
-        if mat and isinstance(mat[0], str):
-            mat = [[int(ch) for ch in row.strip()] for row in mat]
-        res = ca_verifier.verify_ca(mat, t_val, v_val)
-        ca_ok = bool(res.get("ok") or res.get("valid"))
-        tot = res.get("total_tuples") or res.get("total")
-        print(
-            f"[{'PASS' if ca_ok else 'FAIL'}] Covering Array {cf.name} "
-            f"(CA({len(mat)};{t_val},{len(mat[0])},{v_val}) {res.get('covered')}/{tot} tuples)"
-        )
-        ok &= ca_ok
+    workers = min(len(ca_files), max(1, min(8, os.cpu_count() or 4)))
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+        for name, ca_ok, N_val, t_val, k_val, v_val, cov, tot in ex.map(_verify_one_ca, [str(cf) for cf in ca_files]):
+            print(
+                f"[{'PASS' if ca_ok else 'FAIL'}] Covering Array {name} "
+                f"(CA({N_val};{t_val},{k_val},{v_val}) {cov}/{tot} tuples)"
+            )
+            ok &= ca_ok
 
     # 3. EPFL netlist verifier syntax + verified LUT-6 .bench checks
     ver_epfl = ROOT / "epfl_logic_synthesis" / "epfl_verifier.py"
