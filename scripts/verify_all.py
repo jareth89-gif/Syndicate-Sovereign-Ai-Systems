@@ -118,6 +118,17 @@ def main():
         )
         ok &= r4_ok
 
+    rep5_path = ROOT / "epfl_logic_synthesis" / "epfl_v5_combined_report.json"
+    if rep5_path.exists():
+        rep5 = json.loads(rep5_path.read_text(encoding="utf-8"))
+        r5_ok = rep5.get("passed") == 20 and rep5.get("failed") == 0
+        print(
+            f"[{'PASS' if r5_ok else 'FAIL'}] EPFL v5.2 CUDD+fx+eSLIM+mfs2 20-circuit report "
+            f"({rep5.get('passed')}/20 PASS, LUT6 {rep5.get('total_lut6_v1')}->{rep5.get('total_lut6_best')}, "
+            f"-{rep5.get('reduction_vs_v1_pct')}% vs v1)"
+        )
+        ok &= r5_ok
+
     print("\nALL_BENCHMARKS_VERIFIED_OK" if ok else "\nVERIFICATION_FAILED")
     sys.exit(0 if ok else 1)
 
