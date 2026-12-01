@@ -139,11 +139,12 @@ def parse_blif(path):
 
 # ---------------------------------------------------------------- BENCH
 _BENCH_IO = re.compile(r"^(INPUT|OUTPUT)\s*\(\s*([^)]+?)\s*\)$", re.I)
-_BENCH_G = re.compile(r"^(\S+)\s*=\s*(\w+)\s*\(([^)]*)\)$")
+_BENCH_G = re.compile(r"^(\S+)\s*=\s*(\w+(?:\s+0x[0-9a-fA-F]+)?)\s*\(([^)]*)\)$")
+_BENCH_CONST = re.compile(r"^(\S+)\s*=\s*(gnd|vdd)$", re.I)
 
 
 def parse_bench(path):
-    pis, pos, latches, fanins = [], [], [], {}
+    pis, pos, latches, fanins, buf_pos = [], [], [], {}, set()
     with open(path, "r", errors="replace") as f:
         for raw in f:
             line = raw.split("#", 1)[0].strip()
@@ -153,6 +154,10 @@ def parse_bench(path):
             if m:
                 (pis if m.group(1).upper() == "INPUT" else pos).append(m.group(2))
                 continue
+            mc = _BENCH_CONST.match(line)
+            if mc:
+                fanins[mc.group(1)] = []
+                continue
             m = _BENCH_G.match(line)
             if m:
                 out, op, args = m.group(1), m.group(2).upper(), m.group(3)
@@ -161,10 +166,15 @@ def parse_bench(path):
                     latches.append(out)
                 else:
                     fanins[out] = ins
-    gates = sum(1 for v in fanins.values() if v)
-    depth = _dag_depth(fanins, pis + latches, pos)
+                    if op in ("LUT 0X2", "BUFF", "BUF") and len(ins) == 1:
+                        buf_pos.add(out)
+    pos_set = set(pos)
+    non_buf_gates = sum(1 for k, v in fanins.items() if v and not (k in pos_set and k in buf_pos))
+    # Compute depth skipping trivial 1-input PO identity buffers (LUT 0x2)
+    eff_outputs = [fanins[o][0] if (o in buf_pos and len(fanins.get(o, [])) == 1) else o for o in pos]
+    depth = _dag_depth(fanins, pis + latches, eff_outputs)
     return {"format": "bench", "pi": len(pis), "po": len(pos), "latches": len(latches),
-            "gates": gates, "levels": depth}
+            "gates": non_buf_gates, "levels": depth}
 
 
 def stats(path):

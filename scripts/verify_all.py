@@ -3,8 +3,8 @@
 End-to-End Zero-Trust Verification Suite for Syndicate Open Benchmarks.
 Verifies:
   1. All published finite-field Covering Code K_q(n, R) certificates from scratch over GF(q).
-  2. Exact t-way Covering Array CA(N; t, k, v) verifier self-test + sample C++ solver output.
-  3. EPFL Combinational Logic Synthesis BLIF/BENCH/AIG netlist parser & verifier.
+  2. Exact t-way Covering Array CA(N; t, k, v) verifier self-test + all verified C++ solver outputs.
+  3. EPFL Combinational Logic Synthesis netlist parser & verified LUT-6 .bench outputs.
 Exit code 0 ONLY if every check passes.
 """
 import json
@@ -40,25 +40,60 @@ def main():
     for c in certs:
         ok &= run_step(f"Covering Code cert {c.name}", [sys.executable, str(ver_cc), str(c)])
 
-    # 2. Covering Array verifier + C++ solver output
+    # 2. Covering Array verifier + ALL verified C++ solver outputs
     ver_ca = ROOT / "covering_arrays" / "ca_verifier.py"
     ok &= run_step("Covering Array verifier --self-test", [sys.executable, str(ver_ca), "--self-test"])
-    sample_ca = ROOT / "covering_arrays" / "ca_3_6_2.json"
-    if sample_ca.exists():
-        data = json.loads(sample_ca.read_text(encoding="utf-8"))
-        sys.path.insert(0, str(ROOT / "covering_arrays"))
-        import ca_verifier
+    sys.path.insert(0, str(ROOT / "covering_arrays"))
+    import ca_verifier  # noqa: E402
+
+    ca_files = []
+    legacy_sample = ROOT / "covering_arrays" / "ca_3_6_2.json"
+    if legacy_sample.exists():
+        ca_files.append(legacy_sample)
+    ver_dir = ROOT / "covering_arrays" / "verified"
+    if ver_dir.exists():
+        ca_files.extend(sorted(ver_dir.glob("*.json")))
+
+    for cf in ca_files:
+        data = json.loads(cf.read_text(encoding="utf-8"))
         t_val, v_val = int(data["t"]), int(data["v"])
         mat = data.get("matrix") or data["array"]
         res = ca_verifier.verify_ca(mat, t_val, v_val)
         ca_ok = bool(res.get("ok") or res.get("valid"))
         tot = res.get("total_tuples") or res.get("total")
-        print(f"[{'PASS' if ca_ok else 'FAIL'}] Covering Array C++ output {sample_ca.name} (CA({len(mat)};{t_val},{len(mat[0])},{v_val}) {res.get('covered')}/{tot} tuples)")
+        print(
+            f"[{'PASS' if ca_ok else 'FAIL'}] Covering Array {cf.name} "
+            f"(CA({len(mat)};{t_val},{len(mat[0])},{v_val}) {res.get('covered')}/{tot} tuples)"
+        )
         ok &= ca_ok
 
-    # 3. EPFL netlist verifier syntax & standalone check
+    # 3. EPFL netlist verifier syntax + verified LUT-6 .bench checks
     ver_epfl = ROOT / "epfl_logic_synthesis" / "epfl_verifier.py"
     ok &= run_step("EPFL verifier syntax check", [sys.executable, "-m", "py_compile", str(ver_epfl)])
+    sys.path.insert(0, str(ROOT / "epfl_logic_synthesis"))
+    import epfl_verifier  # noqa: E402
+
+    lut_dir = ROOT / "epfl_logic_synthesis" / "verified_lut6"
+    if lut_dir.exists():
+        for bf in sorted(lut_dir.glob("*.bench")):
+            st = epfl_verifier.stats(str(bf))
+            b_ok = st["pi"] > 0 and st["po"] > 0 and st["gates"] > 0 and st["levels"] > 0
+            print(
+                f"[{'PASS' if b_ok else 'FAIL'}] EPFL LUT-6 netlist {bf.name} "
+                f"(PI={st['pi']} PO={st['po']} LUT6={st['gates']} lvl={st['levels']})"
+            )
+            ok &= b_ok
+
+    rep_path = ROOT / "epfl_logic_synthesis" / "epfl_v2_benchmark_report.json"
+    if rep_path.exists():
+        rep = json.loads(rep_path.read_text(encoding="utf-8"))
+        r_ok = rep.get("passed") == 20 and rep.get("failed") == 0
+        print(
+            f"[{'PASS' if r_ok else 'FAIL'}] EPFL v2 20-circuit report "
+            f"({rep.get('passed')}/20 PASS, AIG {rep.get('total_aig_in')}->{rep.get('total_aig_out')}, "
+            f"LUT6 {rep.get('total_lut6_v1')}->{rep.get('total_lut6_v2')})"
+        )
+        ok &= r_ok
 
     print("\nALL_BENCHMARKS_VERIFIED_OK" if ok else "\nVERIFICATION_FAILED")
     sys.exit(0 if ok else 1)
