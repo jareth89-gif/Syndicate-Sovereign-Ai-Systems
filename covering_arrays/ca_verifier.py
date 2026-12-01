@@ -13,6 +13,131 @@ import itertools
 import re
 import sys
 
+try:
+    import numpy as _np
+except ImportError:
+    _np = None
+
+
+def _verify_ca_stdlib(rows, t, v):
+    N = len(rows)
+    k = len(rows[0])
+    cols = list(zip(*rows))
+    full = v ** t
+    total = covered = 0
+    first_missing = None
+    for combo in itertools.combinations(range(k), t):
+        cs = [cols[c] for c in combo]
+        seen = set(zip(*cs))
+        total += full
+        covered += len(seen)
+        if len(seen) < full and first_missing is None:
+            for vals in itertools.product(range(v), repeat=t):
+                if vals not in seen:
+                    first_missing = {"columns": combo, "values": vals}
+                    break
+    return {"ok": covered == total, "N": N, "k": k, "v": v, "t": t,
+            "total_tuples": total, "covered": covered, "missing": total - covered,
+            "coverage": 100.0 * covered / total, "first_missing": first_missing}
+
+
+def _verify_ca_numpy(rows, t, v):
+    arr = _np.asarray(rows, dtype=_np.uint32)
+    N, k = arr.shape
+    full = v ** t
+    cols = [_np.ascontiguousarray(arr[:, c]) for c in range(k)]
+    powers = [v ** (t - 1 - p) for p in range(t)]
+    total = covered = 0
+    first_missing = None
+    seen = _np.empty(full, dtype=_np.bool_)
+
+    def _record_missing(combo):
+        nonlocal covered, first_missing
+        cnt = int(seen.sum())
+        covered += cnt
+        if first_missing is None:
+            idx = int(_np.flatnonzero(~seen)[0])
+            vals = []
+            rem = idx
+            for p in powers:
+                vals.append(rem // p)
+                rem %= p
+            first_missing = {"columns": combo, "values": tuple(vals)}
+
+    if t == 2:
+        for i in range(k - 1):
+            a0 = cols[i] * v
+            for j in range(i + 1, k):
+                seen[:] = False
+                seen[a0 + cols[j]] = True
+                total += full
+                if seen.all():
+                    covered += full
+                else:
+                    _record_missing((i, j))
+    elif t == 3:
+        for i in range(k - 2):
+            a0 = cols[i] * v
+            for j in range(i + 1, k - 1):
+                p2 = (a0 + cols[j]) * v
+                for l in range(j + 1, k):
+                    seen[:] = False
+                    seen[p2 + cols[l]] = True
+                    total += full
+                    if seen.all():
+                        covered += full
+                    else:
+                        _record_missing((i, j, l))
+    elif t == 4:
+        for i in range(k - 3):
+            a0 = cols[i] * v
+            for j in range(i + 1, k - 2):
+                p2 = (a0 + cols[j]) * v
+                for l in range(j + 1, k - 1):
+                    p3 = (p2 + cols[l]) * v
+                    for m in range(l + 1, k):
+                        seen[:] = False
+                        seen[p3 + cols[m]] = True
+                        total += full
+                        if seen.all():
+                            covered += full
+                        else:
+                            _record_missing((i, j, l, m))
+    elif t == 5:
+        for i in range(k - 4):
+            a0 = cols[i] * v
+            for j in range(i + 1, k - 3):
+                p2 = (a0 + cols[j]) * v
+                for l in range(j + 1, k - 2):
+                    p3 = (p2 + cols[l]) * v
+                    for m in range(l + 1, k - 1):
+                        p4 = (p3 + cols[m]) * v
+                        for q in range(m + 1, k):
+                            seen[:] = False
+                            seen[p4 + cols[q]] = True
+                            total += full
+                            if seen.all():
+                                covered += full
+                            else:
+                                _record_missing((i, j, l, m, q))
+    else:
+        for combo in itertools.combinations(range(k), t):
+            code = cols[combo[0]] * v
+            for p in range(1, t - 1):
+                code = (code + cols[combo[p]]) * v
+            code = code + cols[combo[-1]]
+            seen[:] = False
+            seen[code] = True
+            total += full
+            if seen.all():
+                covered += full
+            else:
+                _record_missing(combo)
+
+    return {"ok": covered == total, "N": int(N), "k": int(k), "v": int(v), "t": int(t),
+            "total_tuples": int(total), "covered": int(covered), "missing": int(total - covered),
+            "coverage": 100.0 * covered / total, "first_missing": first_missing}
+
 
 def load_matrix(path):
     rows = []
@@ -46,23 +171,9 @@ def verify_ca(rows, t, v=None):
     if min(min(r) for r in rows) < 0 or maxsym >= v:
         raise ValueError("symbol out of range 0..%d" % (v - 1))
 
-    cols = list(zip(*rows))
-    full = v ** t
-    total = covered = 0
-    first_missing = None
-    for combo in itertools.combinations(range(k), t):
-        cs = [cols[c] for c in combo]
-        seen = set(zip(*cs))
-        total += full
-        covered += len(seen)
-        if len(seen) < full and first_missing is None:
-            for vals in itertools.product(range(v), repeat=t):
-                if vals not in seen:
-                    first_missing = {"columns": combo, "values": vals}
-                    break
-    return {"ok": covered == total, "N": N, "k": k, "v": v, "t": t,
-            "total_tuples": total, "covered": covered, "missing": total - covered,
-            "coverage": 100.0 * covered / total, "first_missing": first_missing}
+    if _np is not None and (v ** t) <= 1_000_000:
+        return _verify_ca_numpy(rows, t, v)
+    return _verify_ca_stdlib(rows, t, v)
 
 
 def fmt(res):
@@ -124,6 +235,11 @@ def self_test():
         check(False, "out-of-range symbol rejected")
     except ValueError:
         check(True, "out-of-range symbol rejected")
+
+    # cross-check stdlib and numpy backends if numpy is available
+    if _np is not None:
+        check(_verify_ca_stdlib(ev5, 4, 2) == _verify_ca_numpy(ev5, 4, 2), "stdlib == numpy on valid CA(16;4,5,2)")
+        check(_verify_ca_stdlib(bad, 2, 3) == _verify_ca_numpy(bad, 2, 3), "stdlib == numpy on corrupted CA(9;2,4,3)")
 
     print("SELF-TEST", "OK" if ok else "FAILED")
     return 0 if ok else 1
