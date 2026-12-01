@@ -1,0 +1,76 @@
+{
+  "q": 11,
+  "n": 8,
+  "R": 4,
+  "k": 3,
+  "r": 5,
+  "s_cosets": 1,
+  "M": 1331,
+  "Q_syndromes": 161051,
+  "ball_size": 161051,
+  "H_rows": [
+    [
+      1,
+      1,
+      1,
+      1,
+      0,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      2,
+      3,
+      0,
+      1,
+      0,
+      0,
+      0
+    ],
+    [
+      1,
+      4,
+      9,
+      0,
+      0,
+      1,
+      0,
+      0
+    ],
+    [
+      1,
+      8,
+      5,
+      0,
+      0,
+      0,
+      1,
+      0
+    ],
+    [
+      1,
+      5,
+      4,
+      0,
+      0,
+      0,
+      0,
+      1
+    ]
+  ],
+  "coset_syndromes": [
+    [
+      0,
+      0,
+      0,
+      0,
+      0
+    ]
+  ],
+  "nov2026_global_ub_before": 1681,
+  "nov2026_global_lb": 374,
+  "nov2026_prev_holder": "published",
+  "verifier_output": "PASS: K_11(8,4) <= 1331 (exact GF(11) rank=5, s=1 cosets of [8,3]_11, 0/161051 syndromes uncovered)"
+}
