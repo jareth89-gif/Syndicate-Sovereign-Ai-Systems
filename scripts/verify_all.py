@@ -57,7 +57,9 @@ def main():
     for cf in ca_files:
         data = json.loads(cf.read_text(encoding="utf-8"))
         t_val, v_val = int(data["t"]), int(data["v"])
-        mat = data.get("matrix") or data["array"]
+        mat = data.get("rows") or data.get("matrix") or data["array"]
+        if mat and isinstance(mat[0], str):
+            mat = [[int(ch) for ch in row.strip()] for row in mat]
         res = ca_verifier.verify_ca(mat, t_val, v_val)
         ca_ok = bool(res.get("ok") or res.get("valid"))
         tot = res.get("total_tuples") or res.get("total")
@@ -94,6 +96,27 @@ def main():
             f"LUT6 {rep.get('total_lut6_v1')}->{rep.get('total_lut6_v2')})"
         )
         ok &= r_ok
+
+    rep3_path = ROOT / "epfl_logic_synthesis" / "epfl_v3_benchmark_report.json"
+    if rep3_path.exists():
+        rep3 = json.loads(rep3_path.read_text(encoding="utf-8"))
+        r3_ok = rep3.get("passed") == 20 and rep3.get("failed") == 0
+        print(
+            f"[{'PASS' if r3_ok else 'FAIL'}] EPFL v3 SAT-FRAIG 20-circuit report "
+            f"({rep3.get('passed')}/20 PASS, LUT6 {rep3.get('total_lut6_v2')}->{rep3.get('total_lut6_v3')})"
+        )
+        ok &= r3_ok
+
+    rep4_path = ROOT / "epfl_logic_synthesis" / "epfl_v4_combined_report.json"
+    if rep4_path.exists():
+        rep4 = json.loads(rep4_path.read_text(encoding="utf-8"))
+        r4_ok = rep4.get("passed") == 20 and rep4.get("failed") == 0
+        print(
+            f"[{'PASS' if r4_ok else 'FAIL'}] EPFL v4.6 Hybrid ABC+mockturtle 20-circuit report "
+            f"({rep4.get('passed')}/20 PASS, LUT6 {rep4.get('total_lut6_v1')}->{rep4.get('total_lut6_best')}, "
+            f"-{rep4.get('reduction_vs_v1_pct')}% vs v1)"
+        )
+        ok &= r4_ok
 
     print("\nALL_BENCHMARKS_VERIFIED_OK" if ok else "\nVERIFICATION_FAILED")
     sys.exit(0 if ok else 1)
