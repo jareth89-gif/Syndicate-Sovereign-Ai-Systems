@@ -2,6 +2,8 @@
 
 **123 Independently Verified Cross-Track World-Record Beats** — Zero-Trust Verified Combinatorial Optimization, Finite-Field Coding & Formal Hardware Synthesis by **Anthony Flowers** (**Syndicate Sovereign AI Systems / S.S.A.**).
 
+[![Sponsor Compute & Research via Stripe](https://img.shields.io/badge/Sponsor_Compute_%26_Research-Stripe_Payment_Link-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/4gM00ifrN4SUcxwddgfMA00) [![Stripe Profile](https://img.shields.io/badge/Stripe_Profile-%40syndicate__sovereign__ai__systems-0A2540?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/@syndicate_sovereign_ai_systems)
+
 > **Open Records, Private Methodology:** Every record, covering array, finite-field certificate, and synthesized LUT-6 netlist published here is **100% independently verifiable from scratch** with standalone deterministic & formal SAT verifiers (`scripts/verify_all.py`). Proprietary high-throughput search/pruning pipelines remain private.
 
 ---
@@ -10,6 +12,7 @@
 
 Every record in this repository was achieved on a single consumer laptop (**Intel Core Ultra 7 155H, 16 GB RAM**) supplemented by short prepaid single-GPU cloud runs (**NVIDIA RTX PRO 6000 Blackwell**).
 
+- **Direct Funding & Compute Sponsorship (Stripe):** [**Contribute via Stripe Payment Link (`$5`–`$10,000`, custom amount)**](https://buy.stripe.com/4gM00ifrN4SUcxwddgfMA00) | Verified Stripe Profile: [`stripe.com/@syndicate_sovereign_ai_systems`](https://stripe.com/@syndicate_sovereign_ai_systems) *(Larger grants, equipment sponsorships, or engineering contracts above `$10,000` can be settled via direct Stripe Invoice / ACH.)*
 - **100% Dedicated to Discoveries:** Any financial sponsorship, compute grant, or funding goes **solely toward compute infrastructure and open, independently verified mathematical, software-testing, and chip-synthesis discoveries**.
 - **Hardware or Compute Access Welcome (No Cash Needed):** Direct GPU/CPU compute access, cloud credits (NVIDIA Blackwell/H100/H200, AMD MI300X, high-core EPYC/Xeon), or workstation hardware donations are just as valuable as monetary funding.
 - **Engineering & Research Roles:** Open to formal verification, combinatorial optimization, EDA/logic synthesis, and high-performance systems engineering roles or sponsored research collaborations.
@@ -162,6 +165,13 @@ python scripts/verify_all.py
 ```
 
 *(For billion-tuple `t=5` covering arrays, compile `covering_arrays/syndicate_ca_verify.cpp` or pass `--full-python` to run the exhaustive Python verifier.)*
+
+## Support Compute & Open Research
+
+Fund GPU time, local workstation hardware, or commission verified optimization & zero-egress AI systems engineering directly via Stripe:
+
+- **Direct Payment Link (`$5`–`$10,000`, custom amount):** https://buy.stripe.com/4gM00ifrN4SUcxwddgfMA00
+- **Stripe Public Profile:** https://stripe.com/@syndicate_sovereign_ai_systems
 
 ## License
 

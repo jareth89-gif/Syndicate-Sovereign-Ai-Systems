@@ -2,7 +2,8 @@
 
 > **Last Updated:** 2026-12-01 18:42:18  
 > **Reference Baselines:** Live 2026 [`coveringarraytools.org`](https://coveringarraytools.org/) (commit `4f44251`) & Official [EPFL 2026 Combinational Benchmark Suite](https://github.com/lsils/benchmarks)  
-> **Verification Standard:** Dual independent exact checkers for every Covering Array (`0` missing tuples); standalone UC Berkeley ABC SAT `cec` formal proofs for EPFL LUT-6 netlists.
+> **Verification Standard:** Dual independent exact checkers for every Covering Array (`0` missing tuples); standalone UC Berkeley ABC SAT `cec` formal proofs for EPFL LUT-6 netlists.  
+> **Sponsor Compute & Open Discoveries:** [Direct Stripe Payment Link](https://buy.stripe.com/4gM00ifrN4SUcxwddgfMA00) | [Stripe Profile](https://stripe.com/@syndicate_sovereign_ai_systems)
 
 ## 1. Software Track — Confirmed Beats Over Live 2026 `coveringarraytools.org` Upper Bounds (46 Records)
 
