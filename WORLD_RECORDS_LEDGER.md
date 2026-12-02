@@ -1,10 +1,10 @@
 # Syndicate Sovereign AI Systems — Master World-Record & Peer-Review Ledger
 
-> **Last Updated:** 2026-12-02 01:53:50  
+> **Last Updated:** 2026-12-02 10:14:13  
 > **Reference Baselines:** Live 2026 [`coveringarraytools.org`](https://coveringarraytools.org/) (commit `4f44251`) & Official [EPFL 2026 Combinational Benchmark Suite](https://github.com/lsils/benchmarks)  
 > **Verification Standard:** Dual independent exact checkers for every Covering Array (`0` missing tuples); standalone UC Berkeley ABC SAT `cec` formal proofs for EPFL LUT-6 netlists.
 
-## 1. Software Track — Confirmed Beats Over Live 2026 `coveringarraytools.org` Upper Bounds (63 Records)
+## 1. Software Track — Confirmed Beats Over Live 2026 `coveringarraytools.org` Upper Bounds (77 Records)
 
 | Covering Array | Our Verified `N` | Live 2026 Published `N` | Improvement | Verification | Submission File | SHA-256 (prefix) |
 |---|---:|---:|---:|---|---|---|
@@ -71,6 +71,20 @@
 | **`CA(N; t=5, k=63, v=3)`** | **`2168`** | `2254` | **`-86` rows** | DOUBLE_VERIFIED (1,708,009,821/1,708,009,821 5-tuples, 0 missing) | `CA_2168_5_63_3.txt` | `90e82eaffe7b17b8` |
 | **`CA(N; t=5, k=64, v=3)`** | **`2171`** | `2273` | **`-102` rows** | DOUBLE_VERIFIED (1,852,756,416/1,852,756,416 5-tuples, 0 missing) | `CA_2171_5_64_3.txt` | `31a861d88d9ab466` |
 | **`CA(N; t=5, k=65, v=3)`** | **`2187`** | `2297` | **`-110` rows** | DOUBLE_VERIFIED (2,007,152,784/2,007,152,784 5-tuples, 0 missing) | `CA_2187_5_65_3.txt` | `e7956cdb35dc782d` |
+| **`CA(N; t=5, k=66, v=3)`** | **`2214`** | `2304` | **`-90` rows** | DOUBLE_VERIFIED (2,171,673,504/2,171,673,504 5-tuples, 0 missing) | `CA_2214_5_66_3.txt` | `8c923e99d73ed896` |
+| **`CA(N; t=5, k=67, v=3)`** | **`2228`** | `2308` | **`-80` rows** | DOUBLE_VERIFIED (2,346,808,464/2,346,808,464 5-tuples, 0 missing) | `CA_2228_5_67_3.txt` | `d5f72feaa5f9900c` |
+| **`CA(N; t=5, k=68, v=3)`** | **`2246`** | `2318` | **`-72` rows** | DOUBLE_VERIFIED (2,533,063,104/2,533,063,104 5-tuples, 0 missing) | `CA_2246_5_68_3.txt` | `0c058fff806cfbbc` |
+| **`CA(N; t=5, k=71, v=3)`** | **`2316`** | `2354` | **`-38` rows** | DOUBLE_VERIFIED (3,163,837,887/3,163,837,887 5-tuples, 0 missing) | `CA_2316_5_71_3.txt` | `6ffc99b01a0ace26` |
+| **`CA(N; t=5, k=72, v=3)`** | **`2322`** | `2361` | **`-39` rows** | DOUBLE_VERIFIED (3,399,945,192/3,399,945,192 5-tuples, 0 missing) | `CA_2322_5_72_3.txt` | `3f12442cc6f31679` |
+| **`CA(N; t=5, k=73, v=3)`** | **`2337`** | `2364` | **`-27` rows** | DOUBLE_VERIFIED (3,649,941,162/3,649,941,162 5-tuples, 0 missing) | `CA_2337_5_73_3.txt` | `eb41456d5e87194e` |
+| **`CA(N; t=5, k=74, v=3)`** | **`2348`** | `2379` | **`-31` rows** | DOUBLE_VERIFIED (3,914,429,652/3,914,429,652 5-tuples, 0 missing) | `CA_2348_5_74_3.txt` | `ee327738347b9177` |
+| **`CA(N; t=5, k=75, v=3)`** | **`2355`** | `2391` | **`-36` rows** | DOUBLE_VERIFIED (4,194,031,770/4,194,031,770 5-tuples, 0 missing) | `CA_2355_5_75_3.txt` | `7e65a511f0c0e221` |
+| **`CA(N; t=5, k=76, v=3)`** | **`2359`** | `2403` | **`-44` rows** | DOUBLE_VERIFIED (4,489,386,120/4,489,386,120 5-tuples, 0 missing) | `CA_2359_5_76_3.txt` | `7990f3cc3e602c99` |
+| **`CA(N; t=5, k=77, v=3)`** | **`2369`** | `2419` | **`-50` rows** | DOUBLE_VERIFIED (4,801,149,045/4,801,149,045 5-tuples, 0 missing) | `CA_2369_5_77_3.txt` | `19a2ba073933dd87` |
+| **`CA(N; t=5, k=78, v=3)`** | **`2380`** | `2427` | **`-47` rows** | DOUBLE_VERIFIED (5,129,994,870/5,129,994,870 5-tuples, 0 missing) | `CA_2380_5_78_3.txt` | `56009646fb004005` |
+| **`CA(N; t=5, k=79, v=3)`** | **`2391`** | `2438` | **`-47` rows** | DOUBLE_VERIFIED (5,476,616,145/5,476,616,145 5-tuples, 0 missing) | `CA_2391_5_79_3.txt` | `d7cb567b06f3e6b2` |
+| **`CA(N; t=5, k=80, v=3)`** | **`2404`** | `2450` | **`-46` rows** | DOUBLE_VERIFIED (5,841,723,888/5,841,723,888 5-tuples, 0 missing) | `CA_2404_5_80_3.txt` | `b69fcbbf385d9b7b` |
+| **`CA(N; t=5, k=81, v=3)`** | **`2411`** | `2457` | **`-46` rows** | DOUBLE_VERIFIED (6,226,047,828/6,226,047,828 5-tuples, 0 missing) | `CA_2411_5_81_3.txt` | `3e6d2df6f24906c5` |
 
 ## 2. Software Track — Confirmed Exact Ties to Live 2026 Published Optima (20 Arrays)
 
