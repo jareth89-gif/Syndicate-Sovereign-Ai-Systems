@@ -19,6 +19,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 
 
 def _verify_one_ca(cf_str):
+    import math, tempfile
     sys.path.insert(0, str(ROOT / "covering_arrays"))
     import ca_verifier  # noqa: E402
     cf = pathlib.Path(cf_str)
@@ -27,10 +28,30 @@ def _verify_one_ca(cf_str):
     mat = data.get("rows") or data.get("matrix") or data["array"]
     if mat and isinstance(mat[0], str):
         mat = [[int(ch) for ch in row.strip()] for row in mat]
+    k_val = len(mat[0])
+    tot_expected = math.comb(k_val, t_val) * (v_val ** t_val)
+    # Use native C++20 verifier automatically for giant >120M-tuple arrays when available (or if --full is passed)
+    if tot_expected > 120_000_000 and "--full-python" not in sys.argv:
+        cpp_bins = [
+            ROOT / "covering_arrays" / "syndicate_ca_verify",
+            ROOT / "covering_arrays" / "syndicate_ca_verify.exe",
+            ROOT.parent / "syndicate-covering-arrays" / "syndicate_ca_verify.exe",
+        ]
+        cpp_bin = next((b for b in cpp_bins if b.exists()), None)
+        if cpp_bin is not None:
+            with tempfile.NamedTemporaryFile("w", suffix=".txt", delete=False, encoding="utf-8") as tf:
+                tf.write("\n".join(" ".join(str(x) for x in r) for r in mat) + "\n")
+                tmp_p = pathlib.Path(tf.name)
+            try:
+                p = subprocess.run([str(cpp_bin), str(t_val), str(v_val), str(tmp_p), "6"], capture_output=True, text=True)
+                ok_cpp = (p.returncode == 0) and (f"total_tuples={tot_expected}" in (p.stdout or ""))
+                return cf.name, ok_cpp, len(mat), t_val, k_val, v_val, (tot_expected if ok_cpp else 0), tot_expected
+            finally:
+                tmp_p.unlink(missing_ok=True)
     res = ca_verifier.verify_ca(mat, t_val, v_val)
     ca_ok = bool(res.get("ok") or res.get("valid"))
     tot = res.get("total_tuples") or res.get("total")
-    return cf.name, ca_ok, len(mat), t_val, len(mat[0]), v_val, res.get("covered"), tot
+    return cf.name, ca_ok, len(mat), t_val, k_val, v_val, res.get("covered"), tot
 
 
 def run_step(label, cmd):

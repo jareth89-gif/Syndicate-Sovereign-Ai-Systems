@@ -1,10 +1,10 @@
 # Syndicate Sovereign AI Systems — Master World-Record & Peer-Review Ledger
 
-> **Last Updated:** 2026-12-01 16:02:00  
+> **Last Updated:** 2026-12-01 18:42:18  
 > **Reference Baselines:** Live 2026 [`coveringarraytools.org`](https://coveringarraytools.org/) (commit `4f44251`) & Official [EPFL 2026 Combinational Benchmark Suite](https://github.com/lsils/benchmarks)  
 > **Verification Standard:** Dual independent exact checkers for every Covering Array (`0` missing tuples); standalone UC Berkeley ABC SAT `cec` formal proofs for EPFL LUT-6 netlists.
 
-## 1. Software Track — Confirmed Beats Over Live 2026 `coveringarraytools.org` Upper Bounds (25 Records)
+## 1. Software Track — Confirmed Beats Over Live 2026 `coveringarraytools.org` Upper Bounds (46 Records)
 
 | Covering Array | Our Verified `N` | Live 2026 Published `N` | Improvement | Verification | Submission File | SHA-256 (prefix) |
 |---|---:|---:|---:|---|---|---|
@@ -23,18 +23,39 @@
 | **`CA(N; t=5, k=33, v=4)`** | **`5855`** | `5980` | **`-125` rows** | DOUBLE_VERIFIED (243,032,064/243,032,064 5-tuples, 0 missing) | `CA_5855_5_33_4.txt` | `a487a35fe2ba50c2` |
 | **`CA(N; t=5, k=34, v=4)`** | **`5970`** | `6111` | **`-141` rows** | DOUBLE_VERIFIED (284,934,144/284,934,144 5-tuples, 0 missing) | `CA_5970_5_34_4.txt` | `56b144c188437cbc` |
 | **`CA(N; t=5, k=35, v=3)`** | **`1660`** | `1661` | **`-1` rows** | DOUBLE_VERIFIED (78,885,576/78,885,576 5-tuples, 0 missing) | `CA_1660_5_35_3.txt` | `6df3df9dfd40492a` |
+| **`CA(N; t=5, k=36, v=3)`** | **`1677`** | `1681` | **`-4` rows** | DOUBLE_VERIFIED (91,609,056/91,609,056 5-tuples, 0 missing) | `CA_1677_5_36_3.txt` | `48f3de66554f5b12` |
+| **`CA(N; t=5, k=38, v=3)`** | **`1710`** | `1730` | **`-20` rows** | DOUBLE_VERIFIED (121,971,906/121,971,906 5-tuples, 0 missing) | `CA_1710_5_38_3.txt` | `e13d9db50da2e8bd` |
+| **`CA(N; t=5, k=39, v=3)`** | **`1735`** | `1760` | **`-25` rows** | DOUBLE_VERIFIED (139,908,951/139,908,951 5-tuples, 0 missing) | `CA_1735_5_39_3.txt` | `afa8dbb8dde5dcb9` |
 | **`CA(N; t=5, k=39, v=4)`** | **`6529`** | `6747` | **`-218` rows** | DOUBLE_VERIFIED (589,575,168/589,575,168 5-tuples, 0 missing) | `CA_6529_5_39_4.txt` | `f02fdcbd1159676b` |
+| **`CA(N; t=5, k=40, v=3)`** | **`1750`** | `1780` | **`-30` rows** | DOUBLE_VERIFIED (159,895,944/159,895,944 5-tuples, 0 missing) | `CA_1750_5_40_3.txt` | `44a897c279749e49` |
 | **`CA(N; t=5, k=40, v=4)`** | **`6575`** | `6865` | **`-290` rows** | DOUBLE_VERIFIED (673,800,192/673,800,192 5-tuples, 0 missing) | `CA_6575_5_40_4.txt` | `b643edf5319ac5f1` |
+| **`CA(N; t=5, k=41, v=3)`** | **`1774`** | `1811` | **`-37` rows** | DOUBLE_VERIFIED (182,103,714/182,103,714 5-tuples, 0 missing) | `CA_1774_5_41_3.txt` | `b522bb2816a151f3` |
 | **`CA(N; t=5, k=41, v=4)`** | **`6642`** | `6892` | **`-250` rows** | DOUBLE_VERIFIED (767,383,552/767,383,552 5-tuples, 0 missing) | `CA_6642_5_41_4.txt` | `32763ed1ab439202` |
+| **`CA(N; t=5, k=42, v=3)`** | **`1786`** | `1838` | **`-52` rows** | DOUBLE_VERIFIED (206,712,324/206,712,324 5-tuples, 0 missing) | `CA_1786_5_42_3.txt` | `895ce1dee0955c36` |
 | **`CA(N; t=5, k=42, v=4)`** | **`6679`** | `7030` | **`-351` rows** | DOUBLE_VERIFIED (871,084,032/871,084,032 5-tuples, 0 missing) | `CA_6679_5_42_4.txt` | `eb38a9d7211f98a2` |
 | **`CA(N; t=5, k=43, v=4)`** | **`6805`** | `7162` | **`-357` rows** | DOUBLE_VERIFIED (985,700,352/985,700,352 5-tuples, 0 missing) | `CA_6805_5_43_4.txt` | `568362f96ca9515d` |
 | **`CA(N; t=5, k=44, v=4)`** | **`6842`** | `7162` | **`-320` rows** | DOUBLE_VERIFIED (1,112,072,192/1,112,072,192 5-tuples, 0 missing) | `CA_6842_5_44_4.txt` | `eda3b2c1aee32568` |
 | **`CA(N; t=5, k=45, v=4)`** | **`6921`** | `7162` | **`-241` rows** | DOUBLE_VERIFIED (1,251,081,216/1,251,081,216 5-tuples, 0 missing) | `CA_6921_5_45_4.txt` | `fcbcf8fa2081ed62` |
+| **`CA(N; t=5, k=46, v=3)`** | **`1896`** | `1903` | **`-7` rows** | DOUBLE_VERIFIED (333,093,222/333,093,222 5-tuples, 0 missing) | `CA_1896_5_46_3.txt` | `4768bb171e42b886` |
 | **`CA(N; t=5, k=46, v=4)`** | **`6975`** | `7162` | **`-187` rows** | DOUBLE_VERIFIED (1,403,652,096/1,403,652,096 5-tuples, 0 missing) | `CA_6975_5_46_4.txt` | `a5d2a70249afd145` |
+| **`CA(N; t=5, k=47, v=3)`** | **`1915`** | `1931` | **`-16` rows** | DOUBLE_VERIFIED (372,747,177/372,747,177 5-tuples, 0 missing) | `CA_1915_5_47_3.txt` | `50ad4bbaf69dfede` |
 | **`CA(N; t=5, k=47, v=4)`** | **`7032`** | `7162` | **`-130` rows** | DOUBLE_VERIFIED (1,570,753,536/1,570,753,536 5-tuples, 0 missing) | `CA_7032_5_47_4.txt` | `8392925005fd0315` |
+| **`CA(N; t=5, k=48, v=3)`** | **`1917`** | `1947` | **`-30` rows** | DOUBLE_VERIFIED (416,089,872/416,089,872 5-tuples, 0 missing) | `CA_1917_5_48_3.txt` | `1cbddaae0b5b72ee` |
 | **`CA(N; t=5, k=48, v=4)`** | **`7097`** | `7162` | **`-65` rows** | DOUBLE_VERIFIED (1,753,399,296/1,753,399,296 5-tuples, 0 missing) | `CA_7097_5_48_4.txt` | `358eafafb0745dc1` |
+| **`CA(N; t=5, k=49, v=3)`** | **`1930`** | `1975` | **`-45` rows** | DOUBLE_VERIFIED (463,372,812/463,372,812 5-tuples, 0 missing) | `CA_1930_5_49_3.txt` | `1cdf533b4dd0362f` |
+| **`CA(N; t=5, k=50, v=3)`** | **`1949`** | `2041` | **`-92` rows** | DOUBLE_VERIFIED (514,858,680/514,858,680 5-tuples, 0 missing) | `CA_1949_5_50_3.txt` | `55a65c832866e17d` |
+| **`CA(N; t=5, k=51, v=3)`** | **`2044`** | `2054` | **`-10` rows** | DOUBLE_VERIFIED (570,821,580/570,821,580 5-tuples, 0 missing) | `CA_2044_5_51_3.txt` | `560528cfb999ee1e` |
+| **`CA(N; t=5, k=51, v=4)`** | **`7487`** | `7531` | **`-44` rows** | DOUBLE_VERIFIED (2,405,437,440/2,405,437,440 5-tuples, 0 missing) | `CA_7487_5_51_4.txt` | `5bc894d25bf7e0cf` |
+| **`CA(N; t=5, k=52, v=3)`** | **`2055`** | `2068` | **`-13` rows** | DOUBLE_VERIFIED (631,547,280/631,547,280 5-tuples, 0 missing) | `CA_2055_5_52_3.txt` | `54319e1ec8633ca1` |
+| **`CA(N; t=5, k=52, v=4)`** | **`7518`** | `7598` | **`-80` rows** | DOUBLE_VERIFIED (2,661,335,040/2,661,335,040 5-tuples, 0 missing) | `CA_7518_5_52_4.txt` | `f97df4d5f8400260` |
+| **`CA(N; t=5, k=53, v=3)`** | **`2064`** | `2076` | **`-12` rows** | DOUBLE_VERIFIED (697,333,455/697,333,455 5-tuples, 0 missing) | `CA_2064_5_53_3.txt` | `a1c351d578384be4` |
+| **`CA(N; t=5, k=53, v=4)`** | **`7574`** | `7615` | **`-41` rows** | DOUBLE_VERIFIED (2,938,557,440/2,938,557,440 5-tuples, 0 missing) | `CA_7574_5_53_4.txt` | `404cf2f448cff48a` |
+| **`CA(N; t=5, k=54, v=3)`** | **`2072`** | `2098` | **`-26` rows** | DOUBLE_VERIFIED (768,489,930/768,489,930 5-tuples, 0 missing) | `CA_2072_5_54_3.txt` | `ae7944653a96e9d2` |
+| **`CA(N; t=5, k=54, v=4)`** | **`7618`** | `7641` | **`-23` rows** | DOUBLE_VERIFIED (3,238,410,240/3,238,410,240 5-tuples, 0 missing) | `CA_7618_5_54_4.txt` | `83f2105904d2fd34` |
+| **`CA(N; t=5, k=55, v=3)`** | **`2083`** | `2109` | **`-26` rows** | DOUBLE_VERIFIED (845,338,923/845,338,923 5-tuples, 0 missing) | `CA_2083_5_55_3.txt` | `f585eaf6900ee44a` |
+| **`CA(N; t=5, k=56, v=3)`** | **`2090`** | `2125` | **`-35` rows** | DOUBLE_VERIFIED (928,215,288/928,215,288 5-tuples, 0 missing) | `CA_2090_5_56_3.txt` | `48382bc6a49fb365` |
 
-## 2. Software Track — Confirmed Exact Ties to Live 2026 Published Optima (19 Arrays)
+## 2. Software Track — Confirmed Exact Ties to Live 2026 Published Optima (20 Arrays)
 
 | Covering Array | Verified `N` | Live 2026 `N` | Verification | File |
 |---|---:|---:|---|---|
@@ -57,20 +78,21 @@
 | `CA(N; t=4, k=28, v=2)` | `53` | `53` | DOUBLE_VERIFIED (327,600/327,600 4-tuples, 0 missing) | `CA_53_4_28_2.txt` |
 | `CA(N; t=5, k=12, v=3)` | `483` | `483` | DOUBLE_VERIFIED (192,456/192,456 5-tuples, 0 missing) | `CA_483_5_12_3.txt` |
 | `CA(N; t=5, k=17, v=3)` | `963` | `963` | DOUBLE_VERIFIED (1,503,684/1,503,684 5-tuples, 0 missing) | `CA_963_5_17_3.txt` |
+| `CA(N; t=5, k=37, v=3)` | `1693` | `1693` | DOUBLE_VERIFIED (105,922,971/105,922,971 5-tuples, 0 missing) | `CA_1693_5_37_3.txt` |
 
 ## 3. Hardware Track — EPFL 2026 Combinational Logic Synthesis (20/20 Circuits)
 
-- **Verified 20-Circuit LUT-6 Progression:** `163,989` (v1) → `92,049` (v2) → `88,879` (v3) → `81,525` (v4.6) → **`67,560` (v5.7 — 20/20 Formally SAT-Proved!)** (**`-58.8%`** vs v1; official 2026 EPFL record sum = `61,501`).
+- **Verified 20-Circuit LUT-6 Progression:** `163,989` (v1) → `92,049` (v2) → `88,879` (v3) → `81,525` (v4.6) → **`67,528` (v5.7 — 20/20 Formally SAT-Proved!)** (**`-58.82%`** vs v1; official 2026 EPFL record sum = `61,501`).
 
 | Circuit | Category | v4.6 LUT-6 | Current Best LUT-6 | 2026 EPFL Record | Gap | Depth | Verification |
 |---|---|---:|---:|---:|---:|---:|---|
 | `ctrl` | random_control | 26 | **25** | 25 | +0 | 4 | `ABC_SAT_CEC_PASS` |
 | `dec` | random_control | 272 | **264** | 264 | +0 | 2 | `ABC_SAT_CEC_PASS` |
-| `cavlc` | random_control | 115 | **84** | 46 | +38 | 5 | `ABC_SAT_CEC_PASS` |
-| `int2float` | random_control | 33 | **28** | 17 | +11 | 5 | `ABC_SAT_CEC_PASS` |
+| `cavlc` | random_control | 115 | **68** | 46 | +22 | 6 | `ABC_SAT_CEC_PASS` |
+| `int2float` | random_control | 33 | **19** | 17 | +2 | 5 | `ABC_SAT_CEC_PASS` |
 | `router` | random_control | 30 | **23** | 18 | +5 | 7 | `ABC_SAT_CEC_PASS` |
 | `priority` | random_control | 130 | **75** | 86 | -11 | 10 | `ABC_SAT_CEC_PASS` |
-| `i2c` | random_control | 215 | **199** | 173 | +26 | 11 | `ABC_SAT_CEC_PASS` |
+| `i2c` | random_control | 215 | **192** | 173 | +19 | 9 | `ABC_SAT_CEC_PASS` |
 | `arbiter` | random_control | 2,589 | **256** | 259 | -3 | 103 | `ABC_SAT_CEC_PASS` |
 | `voter` | random_control | 1,393 | **1,125** | 1,145 | -20 | 15 | `ABC_SAT_CEC_PASS` |
 | `mem_ctrl` | random_control | 3,918 | **2,387** | 1,669 | +718 | 27 | `ABC_SAT_CEC_PASS` |
