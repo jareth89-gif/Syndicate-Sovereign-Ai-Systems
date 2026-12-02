@@ -1,10 +1,10 @@
 # Syndicate Open Benchmarks
 
-**123 Independently Verified Cross-Track World-Record Beats** — Zero-Trust Verified Combinatorial Optimization, Finite-Field Coding & Formal Hardware Synthesis by **Anthony Flowers** (**Syndicate Sovereign AI Systems / S.S.A.**).
+**140 Independently Verified Cross-Track World-Record Beats** — Zero-Trust Verified Combinatorial Optimization, Finite-Field Coding & Formal Hardware Synthesis by **Anthony Flowers** (**Syndicate Sovereign AI Systems / S.S.A.**).
 
-[![Sponsor Compute & Research via Stripe](https://img.shields.io/badge/Sponsor_Compute_%26_Research-Stripe_Payment_Link-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/4gM00ifrN4SUcxwddgfMA00) [![Stripe Profile](https://img.shields.io/badge/Stripe_Profile-%40syndicate__sovereign__ai__systems-0A2540?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/@syndicate_sovereign_ai_systems)
+[![Sponsor Compute & Research via Stripe](https://img.shields.io/badge/Sponsor_Compute_%26_Research-Stripe_Payment_Link-635BFF?style=for-the-badge&logo=stripe&logoColor=white)](https://buy.stripe.com/4gM00ifrN4SUcxwddgfMA00) [![Stripe Profile](https://img.shields.io/badge/Stripe_Profile-%40syndicate__sovereign__ai__systems-0A2540?style=for-the-badge&logo=stripe&logoColor=white)](https://stripe.com/@syndicate_sovereign_ai_systems) [![Verification PDF Report](https://img.shields.io/badge/Zero--Trust_PDF-Verification_Report_WR140-047857?style=for-the-badge)](docs/SYNDICATE_VERIFICATION_REPORT_WR140.pdf) [![SHA256 Manifest](https://img.shields.io/badge/Checksums-docs%2FSHA256SUMS.txt-1E293B?style=for-the-badge)](docs/SHA256SUMS.txt)
 
-> **Open Records, Private Methodology:** Every record, covering array, finite-field certificate, and synthesized LUT-6 netlist published here is **100% independently verifiable from scratch** with standalone deterministic & formal SAT verifiers (`scripts/verify_all.py`). Proprietary high-throughput search/pruning pipelines remain private.
+> **Open Records, Private Methodology:** Every record, covering array, finite-field certificate, and synthesized LUT-6 netlist published here is **100% independently verifiable from scratch** with standalone deterministic & formal SAT verifiers (`scripts/verify_all.py`). Standalone verification report: [`docs/SYNDICATE_VERIFICATION_REPORT_WR140.pdf`](docs/SYNDICATE_VERIFICATION_REPORT_WR140.pdf) | Checksums: [`docs/SHA256SUMS.txt`](docs/SHA256SUMS.txt). Proprietary high-throughput search/pruning pipelines remain private.
 
 ---
 
@@ -24,11 +24,11 @@ Every record in this repository was achieved on a single consumer laptop (**Inte
 
 | Benchmark Arena | Verified World-Record Beats | Additional Exact Record Ties | Verification Standard |
 | :--- | :---: | :---: | :--- |
-| **Combinatorial Software Testing (`covering_arrays/`)** | **46 beats** vs live 2026 `coveringarraytools.org` | **20 exact ties** | 100% exhaustive $t$-tuple check (up to **3.24 billion** 5-tuples, `0` missing) |
+| **Combinatorial Software Testing (`covering_arrays/`)** | **63 beats** vs live 2026 `coveringarraytools.org` | **20 exact ties** | 100% exhaustive $t$-tuple check (up to **6.63 billion** 5-tuples, `0` missing) |
 | **Finite-Field Covering Codes (`covering_codes/`)** | **3 beats** ($K_8(8,5)$, $K_{11}(8,4)$, $K_{13}(8,4)$) | — | Exact $\mathrm{GF}(q)$ rank + full $q^r$ syndrome-ball BFS (`0` uncovered) |
 | **EPFL 2026 Logic Synthesis (`epfl_logic_synthesis/`)** | **3 merged-table beats** (`priority=75`, `voter=1,125`, `arbiter=256`) | **5 exact ties** (`max` at $\frac12$ depth, `adder`, `dec`, `ctrl`, `bar`) | **20/20** standalone formal SAT combinational equivalence (`ABC cec -n`) |
 | **La Jolla Covering Repository (`LJCR`)** | **71 beats** (verified in master ledger) | — | 100% exact $t$-subset coverage verification |
-| **Total Strictly Verified** | **123 World-Record Beats** | **25 Exact Ties** | **SHA-256 hash-chained Master Ledger (`WORLD_RECORDS_LEDGER.md`)** |
+| **Total Strictly Verified** | **140 World-Record Beats** | **25 Exact Ties** | **Verification PDF (`docs/SYNDICATE_VERIFICATION_REPORT_WR140.pdf`) & Master Ledger (`WORLD_RECORDS_LEDGER.md`)** |
 
 ---
 
@@ -46,7 +46,7 @@ Exact linear coset-union covering code certificates $K_q(n, R)$ over $\mathrm{GF
 ## 2. Combinatorial Software Testing — Covering Arrays (`covering_arrays/`)
 Checked against live [`coveringarraytools.org`](https://coveringarraytools.org/) (Dec 2026) and independently verified on 100% of all $\binom{k}{t} \cdot v^t$ $t$-tuples (`0` missing). Full audit log & SHA-256 hashes: [`WORLD_RECORDS_LEDGER.md`](WORLD_RECORDS_LEDGER.md).
 
-### Verified World-Record Beats vs Live 2026 `coveringarraytools.org` (46 Records)
+### Verified World-Record Beats vs Live 2026 `coveringarraytools.org` (63 Records)
 
 | Covering Array | Our Verified $N$ | Live 2026 Bound | Delta | Verification | SHA-256 (prefix) |
 | :--- | :---: | :---: | :---: | :--- | :--- |
@@ -96,6 +96,23 @@ Checked against live [`coveringarraytools.org`](https://coveringarraytools.org/)
 | **`CA(N; t=5, k=54, v=4)`** | **7618** | 7641 | **`-23` rows** | DOUBLE_VERIFIED (3,238,410,240/3,238,410,240 5-tuples, 0 missing) | `83f2105904d2fd34` |
 | **`CA(N; t=5, k=55, v=3)`** | **2083** | 2109 | **`-26` rows** | DOUBLE_VERIFIED (845,338,923/845,338,923 5-tuples, 0 missing) | `f585eaf6900ee44a` |
 | **`CA(N; t=5, k=56, v=3)`** | **2090** | 2125 | **`-35` rows** | DOUBLE_VERIFIED (928,215,288/928,215,288 5-tuples, 0 missing) | `48382bc6a49fb365` |
+| **`CA(N; t=5, k=57, v=3)`** | **2098** | 2131 | **`-33` rows** | DOUBLE_VERIFIED (1,017,466,758/1,017,466,758 5-tuples, 0 missing) | `307177856b611ebe` |
+| **`CA(N; t=5, k=58, v=3)`** | **2116** | 2150 | **`-34` rows** | DOUBLE_VERIFIED (1,113,454,188/1,113,454,188 5-tuples, 0 missing) | `62f904c44e08e762` |
+| **`CA(N; t=5, k=59, v=3)`** | **2114** | 2157 | **`-43` rows** | DOUBLE_VERIFIED (1,216,551,798/1,216,551,798 5-tuples, 0 missing) | `c894473e4c2f2e6e` |
+| **`CA(N; t=5, k=60, v=3)`** | **2131** | 2200 | **`-69` rows** | DOUBLE_VERIFIED (1,327,147,416/1,327,147,416 5-tuples, 0 missing) | `8f0125eb0df38bd3` |
+| **`CA(N; t=5, k=61, v=3)`** | **2138** | 2258 | **`-120` rows** | DOUBLE_VERIFIED (1,445,642,721/1,445,642,721 5-tuples, 0 missing) | `c68a0f62f9c1251d` |
+| **`CA(N; t=5, k=62, v=3)`** | **2145** | 2266 | **`-121` rows** | DOUBLE_VERIFIED (1,572,453,486/1,572,453,486 5-tuples, 0 missing) | `9eabe38c7b5e1378` |
+| **`CA(N; t=5, k=63, v=3)`** | **2168** | 2284 | **`-116` rows** | DOUBLE_VERIFIED (1,708,009,821/1,708,009,821 5-tuples, 0 missing) | `0b29b55c627170e6` |
+| **`CA(N; t=5, k=64, v=3)`** | **2171** | 2288 | **`-117` rows** | DOUBLE_VERIFIED (1,852,756,416/1,852,756,416 5-tuples, 0 missing) | `cb27a51037bd2e1c` |
+| **`CA(N; t=5, k=65, v=3)`** | **2187** | 2297 | **`-110` rows** | DOUBLE_VERIFIED (2,007,152,784/2,007,152,784 5-tuples, 0 missing) | `9c8a178cef77ef25` |
+| **`CA(N; t=5, k=55, v=4)`** | **7630** | 7676 | **`-46` rows** | DOUBLE_VERIFIED (3,562,251,264/3,562,251,264 5-tuples, 0 missing) | `e2249f8cc5c8c9ac` |
+| **`CA(N; t=5, k=56, v=4)`** | **7682** | 7718 | **`-36` rows** | DOUBLE_VERIFIED (3,911,491,584/3,911,491,584 5-tuples, 0 missing) | `e0598369077da175` |
+| **`CA(N; t=5, k=57, v=4)`** | **7741** | 7799 | **`-58` rows** | DOUBLE_VERIFIED (4,287,596,544/4,287,596,544 5-tuples, 0 missing) | `9e376bcc12f05bd3` |
+| **`CA(N; t=5, k=58, v=4)`** | **7784** | 7870 | **`-86` rows** | DOUBLE_VERIFIED (4,692,086,784/4,692,086,784 5-tuples, 0 missing) | `0f8928155dea6df4` |
+| **`CA(N; t=5, k=59, v=4)`** | **7843** | 7881 | **`-38` rows** | DOUBLE_VERIFIED (5,126,539,264/5,126,539,264 5-tuples, 0 missing) | `739aebcda0cb634d` |
+| **`CA(N; t=5, k=60, v=4)`** | **7894** | 7932 | **`-38` rows** | DOUBLE_VERIFIED (5,592,588,288/5,592,588,288 5-tuples, 0 missing) | `0b61a6a3cf612c86` |
+| **`CA(N; t=5, k=61, v=4)`** | **7916** | 7977 | **`-61` rows** | DOUBLE_VERIFIED (6,091,926,528/6,091,926,528 5-tuples, 0 missing) | `0d646969a48bb95c` |
+| **`CA(N; t=5, k=62, v=4)`** | **7962** | 8017 | **`-55` rows** | DOUBLE_VERIFIED (6,626,306,048/6,626,306,048 5-tuples, 0 missing) | `e27002e540e57d8f` |
 
 ### Verified Exact Ties to Live 2026 Published Bounds (20 Arrays)
 
